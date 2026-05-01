@@ -1,0 +1,256 @@
+{
+    "version": "1.0.0",
+    "description": "数字孪生控制器配置文件",
+    
+    "emotion_to_state_mapping": {
+        "happy": "happy",
+        "excited": "excited",
+        "calm": "calm",
+        "neutral": "neutral",
+        "sad": "comfort",
+        "angry": "soothing",
+        "fearful": "reassuring",
+        "anxious": "calming",
+        "surprised": "curious",
+        "disgusted": "concerned"
+    },
+    
+    "predefined_states": [
+        {
+            "state_id": "neutral",
+            "name": "待机状态",
+            "emotion": "neutral",
+            "expression": "平静",
+            "movement": "缓慢呼吸",
+            "light_color": "#808080",
+            "sound_pattern": "柔和背景音",
+            "duration": 3.0,
+            "priority": 0
+        },
+        {
+            "state_id": "happy",
+            "name": "快乐状态",
+            "emotion": "happy",
+            "expression": "微笑",
+            "movement": "轻快摇摆",
+            "light_color": "#FFD700",
+            "sound_pattern": "欢快旋律",
+            "duration": 2.0,
+            "priority": 2
+        },
+        {
+            "state_id": "excited",
+            "name": "兴奋状态",
+            "emotion": "excited",
+            "expression": "大笑",
+            "movement": "跳跃旋转",
+            "light_color": "#FF69B4",
+            "sound_pattern": "活力节奏",
+            "duration": 1.5,
+            "priority": 3
+        },
+        {
+            "state_id": "calm",
+            "name": "平静状态",
+            "emotion": "calm",
+            "expression": "安详",
+            "movement": "轻柔起伏",
+            "light_color": "#87CEEB",
+            "sound_pattern": "舒缓音乐",
+            "duration": 4.0,
+            "priority": 1
+        },
+        {
+            "state_id": "comfort",
+            "name": "安慰状态",
+            "emotion": "sad",
+            "expression": "关怀",
+            "movement": "温柔靠近",
+            "light_color": "#E6E6FA",
+            "sound_pattern": "安慰语调",
+            "duration": 5.0,
+            "priority": 4
+        },
+        {
+            "state_id": "soothing",
+            "name": "安抚状态",
+            "emotion": "angry",
+            "expression": "理解",
+            "movement": "稳定平缓",
+            "light_color": "#98FB98",
+            "sound_pattern": "平静话语",
+            "duration": 4.0,
+            "priority": 4
+        },
+        {
+            "state_id": "reassuring",
+            "name": "安心状态",
+            "emotion": "fearful",
+            "expression": "保护",
+            "movement": "缓慢接近",
+            "light_color": "#F0E68C",
+            "sound_pattern": "安心声音",
+            "duration": 6.0,
+            "priority": 5
+        },
+        {
+            "state_id": "calming",
+            "name": "舒缓状态",
+            "emotion": "anxious",
+            "expression": "耐心",
+            "movement": "呼吸同步",
+            "light_color": "#B0C4DE",
+            "sound_pattern": "呼吸引导",
+            "duration": 8.0,
+            "priority": 5
+        },
+        {
+            "state_id": "curious",
+            "name": "好奇状态",
+            "emotion": "surprised",
+            "expression": "惊讶",
+            "movement": "前倾探究",
+            "light_color": "#FFA07A",
+            "sound_pattern": "好奇疑问",
+            "duration": 2.0,
+            "priority": 2
+        },
+        {
+            "state_id": "concerned",
+            "name": "关注状态",
+            "emotion": "disgusted",
+            "expression": "关切",
+            "movement": "轻微后退",
+            "light_color": "#DEB887",
+            "sound_pattern": "关心询问",
+            "duration": 3.0,
+            "priority": 3
+        },
+        {
+            "state_id": "thinking",
+            "name": "思考状态",
+            "emotion": "neutral",
+            "expression": "沉思",
+            "movement": "轻微点头",
+            "light_color": "#9370DB",
+            "sound_pattern": "思考提示音",
+            "duration": 3.0,
+            "priority": 1
+        }
+    ],
+    
+    "action_definitions": {
+        "wave": {
+            "description": "挥手动作",
+            "default_params": {
+                "speed": "normal",
+                "direction": "right",
+                "count": 2
+            },
+            "valid_values": {
+                "speed": ["slow", "normal", "fast"],
+                "direction": ["left", "right", "both"],
+                "count": [1, 2, 3, 4, 5]
+            }
+        },
+        "nod": {
+            "description": "点头动作",
+            "default_params": {
+                "speed": "normal",
+                "depth": "medium",
+                "count": 1
+            },
+            "valid_values": {
+                "speed": ["slow", "normal", "fast"],
+                "depth": ["shallow", "medium", "deep"],
+                "count": [1, 2, 3, 4, 5]
+            }
+        },
+        "shake": {
+            "description": "摇头动作",
+            "default_params": {
+                "speed": "normal",
+                "range": "medium",
+                "count": 2
+            },
+            "valid_values": {
+                "speed": ["slow", "normal", "fast"],
+                "range": ["small", "medium", "large"],
+                "count": [1, 2, 3, 4, 5]
+            }
+        },
+        "blink": {
+            "description": "眨眼动作",
+            "default_params": {
+                "speed": "normal",
+                "count": 1
+            },
+            "valid_values": {
+                "speed": ["slow", "normal", "fast"],
+                "count": [1, 2, 3, 4, 5]
+            }
+        },
+        "pulse": {
+            "description": "脉冲灯光",
+            "default_params": {
+                "color": "#FFD700",
+                "intensity": 0.5,
+                "duration": 1.0
+            },
+            "valid_ranges": {
+                "intensity": [0.0, 1.0],
+                "duration": [0.1, 10.0]
+            }
+        },
+        "breath": {
+            "description": "呼吸效果",
+            "default_params": {
+                "color": "#87CEEB",
+                "speed": 4,
+                "cycles": 3
+            },
+            "valid_ranges": {
+                "speed": [1, 10],
+                "cycles": [1, 10]
+            }
+        }
+    },
+    
+    "validation_rules": {
+        "intensity_range": {
+            "min": 0.0,
+            "max": 1.0,
+            "default": 0.5
+        },
+        "duration_range": {
+            "min": 0.1,
+            "max": 60.0,
+            "default": 2.0
+        },
+        "priority_range": {
+            "min": 0,
+            "max": 10,
+            "default": 0
+        },
+        "color_pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$",
+        "state_id_pattern": "^[a-z_]+$"
+    },
+    
+    "storage": {
+        "history_file": "twin_history.json",
+        "max_history_items": 1000,
+        "auto_save_interval": 10,
+        "compact_on_startup": true
+    },
+    
+    "concurrency": {
+        "lock_timeout": 5.0,
+        "max_concurrent_transitions": 1
+    },
+    
+    "logging": {
+        "log_state_changes": true,
+        "log_actions": true,
+        "log_errors": true
+    }
+}
